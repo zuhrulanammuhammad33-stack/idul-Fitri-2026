@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugeng Riyadi 1447H | Aesthetic Greeting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --deep-green: #062216;
+            --emerald: #0A3D29;
+            --gold: #D4AF37;
+            --gold-soft: #F3E5AB;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--deep-green);
+            color: var(--gold-soft);
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Background Aesthetic Mesh */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(20, 83, 45, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Slide Transitions */
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: absolute;
+            padding: 0 1.5rem;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Hanging Lantern Decoration */
+        .lantern {
+            position: absolute;
+            width: 2px; height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--gold));
+            opacity: 0.4;
+            animation: swing 4s infinite ease-in-out;
+            transform-origin: top;
+        }
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: -4px;
+            width: 10px; height: 12px;
+            background: var(--gold);
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--gold);
+        }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        .gold-glow {
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        .playfair { font-family: 'Playfair Display', serif; }
+        .amiri { font-family: 'Amiri', serif; }
+
+        .btn-next {
+            border: 1px solid var(--gold);
+            padding: 0.8rem 2.5rem;
+            border-radius: 99px;
+            color: var(--gold);
+            transition: all 0.4s;
+            backdrop-filter: blur(8px);
+            margin-top: 2.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+        .btn-next:hover {
+            background: var(--gold);
+            color: var(--deep-green);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-gradient"></div>
+    <div id="lanterns-container"></div>
+
+    <div class="slide active" id="slide1">
+        <div class="animate-pulse">
+            <p class="amiri text-4xl mb-6 gold-glow">عيد مبارك</p>
+            <h1 class="playfair text-5xl md:text-7xl font-bold mb-4">Fitrah & <br><span class="italic text-gold">Kemenangan</span></h1>
+            <p class="tracking-[0.4em] opacity-60 text-xs">1 SYAWAL 1447 H — 2026</p>
+            <button onclick="nextSlide(2)" class="btn-next">Buka Pesan &rarr;</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide2">
+        <div class="max-w-xl">
+            <h2 class="playfair text-3xl md:text-4xl leading-relaxed">
+                "Kemenangan bukanlah tentang <br> kemewahan dunia, <br>
+                melainkan tentang <span class="gold-glow">kejernihan hati</span> <br> yang telah kembali fitri."
+            </h2>
+            <button onclick="nextSlide(3)" class="btn-next">Selanjutnya</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <div class="max-w-2xl">
+            <h2 class="playfair text-4xl md:text-6xl italic mb-8">Maafkan <br> <span class="gold-glow">Langkah & Lisan.</span></h2>
+            <p class="text-xl opacity-80 leading-relaxed max-w-lg mx-auto">
+                Tiada gading yang tak retak, tiada manusia yang sempurna. Mari kita hapus noda dengan saling memaafkan.
+            </p>
+            <button onclick="nextSlide(4)" class="btn-next">Lanjutkan</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide4">
+        <div class="max-w-3xl w-full">
+            <div class="glass-card text-left">
+                <div class="w-16 h-1 bg-gold mb-8 shadow-lg"></div>
+                <div class="playfair italic text-xl md:text-3xl space-y-5 leading-snug">
+                    <p>Bar sholat Eid langsung mangan <span class="gold-glow font-bold">kupat</span>,</p>
+                    <p>Gari menggone tanggane nyuwun <span class="gold-glow font-bold">pangapunten</span>.</p>
+                    <p>Menawi kulo kathah salah lan <span class="gold-glow font-bold">lepat</span>,</p>
+                    <p>Saestu lahir bathos Kulo nyuwun <span class="gold-glow font-bold">pangapunten</span>.</p>
+                </div>
+            </div>
+            <button onclick="nextSlide(5)" class="btn-next">Doa & Harapan</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <div class="max-w-xl">
+            <h2 class="amiri text-5xl gold-glow mb-8">تقبل الله منا ومنكم</h2>
+            <p class="text-2xl leading-relaxed italic mb-4">
+                "Semoga setiap amal ibadah kita diterima oleh Sang Maha Pencipta."
+            </p>
+            <p class="text-gold tracking-[0.2em] font-bold">SELAMAT HARI RAYA IDUL FITRI</p>
+            <button onclick="nextSlide(6)" class="btn-next">Kirim Balasan &hearts;</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide6">
+        <div>
+            <div class="mb-12">
+                <div class="inline-block p-6 rounded-full bg-gold/10 mb-6 border border-gold/20">
+                    <svg class="w-12 h-12 text-gold animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <h3 class="playfair text-4xl font-bold mb-4">Jalin Silaturahmi</h3>
+                <p class="opacity-70 text-lg">Bagikan kebahagiaan hari ini bersama keluarga.</p>
+            </div>
+
+            <a href="https://wa.me/6283195431526?text=Minal%20Aidin%20Wal%20Faizin!%20Sama-sama%20ya,%20terima%20kasih%20ucapannya.%20Mohon%20maaf%20lahir%20batin%20juga." 
+               target="_blank"
+               class="inline-block bg-[#25D366] text-white px-12 py-5 rounded-full font-bold shadow-2xl hover:scale-110 transition-transform duration-300">
+                Balas di WhatsApp
+            </a>
+            
+            <div class="mt-16 text-center">
+                <button onclick="nextSlide(1)" class="text-[10px] tracking-[0.4em] opacity-30 hover:opacity-100 transition uppercase underline">Ulangi Pesan Dari Awal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const current = document.querySelector('.slide.active');
+            
+            current.style.opacity = '0';
+            current.style.transform = 'translateY(-20px) scale(0.95)';
+            
+            setTimeout(() => {
+                slides.forEach(s => s.classList.remove('active'));
+                const next = document.getElementById('slide' + n);
+                
+                next.style.transform = 'translateY(20px) scale(1.05)';
+                next.classList.add('active');
+                
+                setTimeout(() => {
+                    next.style.opacity = '1';
+                    next.style.transform = 'translateY(0) scale(1)';
+                }, 50);
+            }, 600);
+        }
+
+        const container = document.getElementById('lanterns-container');
+        const count = window.innerWidth < 768 ? 6 : 12;
+        
+        for (let i = 0; i < count; i++) {
+            const l = document.createElement('div');
+            l.className = 'lantern';
+            l.style.left = (Math.random() * 95) + 'vw';
+            l.style.top = (Math.random() * -30) + 'px';
+            l.style.animationDelay = (Math.random() * 5) + 's';
+            l.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            container.appendChild(l);
+        }
+    </script>
+</body>
+</html>
